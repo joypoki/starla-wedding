@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@theme {
+    /* ── Colour Palette ── */
+    --color-ivory:          #F8F5F0;
+    --color-ivory-50:       #FAFAF0;
+    --color-ivory-100:      #F5F5DC;
+    --color-champagne:      #C8A96B;
+    --color-champagne-50:   #EAE2D7;
+    --color-champagne-100:  #EAE2D7;
+    --color-champagne-50:   #FDF5E6;
+    --color-champagne-100:  #F5DEB3;
+    --color-gold:           #C9A84C;
+    --color-gold-light:     #E2C17A;
+    --color-gold-dark:      #A07828;
+    --color-warm-white:     #FAF9F6;
+    --color-brown:          #3B302A;
+    --color-brown-light:    #6B4C2A;
+    --color-brown-dark:     #1A0F08;
+
+    /* ── Typography ── */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', system-ui, sans-serif;
+
+    /* ── Shadows ── */
+    --shadow-luxury: 0 4px 24px 0 rgba(59, 42, 26, 0.10);
+    --shadow-card:   0 2px 12px 0 rgba(59, 42, 26, 0.08);
+}
+
+/* ── Base ── */
+@layer base {
+    html {
+        font-family: var(--font-body);
+        color: var(--color-brown);
+        background-color: var(--color-warm-white);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+        color: var(--color-brown);
+    }
+
+    ::selection {
+        background-color: var(--color-champagne);
+        color: var(--color-brown);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: 2px;
+    }
+}
+
+/* ── Components ── */
+@layer components {
+    /* Buttons */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+        background-color: var(--color-gold);
+        color: var(--color-warm-white);
+        box-shadow: var(--shadow-card);
+    }
+    .btn-primary:hover {
+        background-color: var(--color-gold-dark);
+    }
+    .btn-primary:focus {
+        --tw-ring-color: var(--color-gold);
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg font-medium text-sm border transition-all duration-200;
+        border-color: var(--color-gold);
+        color: var(--color-gold-dark);
+        background-color: transparent;
+    }
+    .btn-secondary:hover {
+        background-color: var(--color-champagne-50);
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg font-medium text-sm transition-all duration-200;
+        background-color: #dc2626;
+        color: white;
+    }
+    .btn-danger:hover { background-color: #b91c1c; }
+
+    /* Cards */
+    .card {
+        @apply rounded-xl p-6;
+        background-color: white;
+        box-shadow: var(--shadow-card);
+        border: 1px solid var(--color-champagne);
+    }
+
+    .card-luxury {
+        @apply rounded-xl p-6;
+        background: linear-gradient(135deg, white 0%, var(--color-ivory-50) 100%);
+        box-shadow: var(--shadow-luxury);
+        border: 1px solid var(--color-champagne-100);
+    }
+
+    /* Form inputs */
+    .form-input {
+        @apply block w-full rounded-lg px-4 py-2.5 text-sm transition-colors duration-150;
+        border: 1px solid var(--color-champagne-100);
+        background-color: white;
+        color: var(--color-brown);
+    }
+    .form-input:focus {
+        border-color: var(--color-gold);
+        outline: 2px solid color-mix(in srgb, var(--color-gold) 20%, transparent);
+    }
+
+    .form-label {
+        @apply block text-sm font-medium mb-1.5;
+        color: var(--color-brown);
+    }
+
+    /* Badge */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    }
+    .badge-gold {
+        background-color: var(--color-champagne);
+        color: var(--color-gold-dark);
+    }
+    .badge-success { @apply bg-green-100 text-green-800; }
+    .badge-warning { @apply bg-amber-100 text-amber-800; }
+    .badge-danger  { @apply bg-red-100 text-red-800; }
+    .badge-info    { @apply bg-blue-100 text-blue-800; }
+
+    /* Gold divider */
+    .divider-gold {
+        @apply my-4;
+        border-color: var(--color-champagne-100);
+    }
+
+    /* Sidebar nav item */
+    .nav-item {
+        @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-150;
+        color: var(--color-champagne);
+    }
+    .nav-item:hover {
+        background-color: rgba(255,255,255,0.08);
+        color: var(--color-gold-light);
+    }
+    .nav-item.active {
+        background-color: rgba(201,168,76,0.18);
+        color: var(--color-gold-light);
+        border-left: 3px solid var(--color-gold-light);
+    }
+
+    /* Table */
+    .table-luxury th {
+        @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide;
+        color: var(--color-brown-light);
+        background-color: var(--color-ivory-100);
+        border-bottom: 1px solid var(--color-champagne-100);
+    }
+    .table-luxury td {
+        @apply px-4 py-3 text-sm;
+        color: var(--color-brown);
+        border-bottom: 1px solid var(--color-champagne);
+    }
+    .table-luxury tr:last-child td { border-bottom: none; }
+    .table-luxury tbody tr:hover { background-color: var(--color-ivory-50); }
+
+    /* Page heading */
+    .page-title {
+        @apply text-2xl font-bold;
+        font-family: var(--font-display);
+        color: var(--color-brown);
+    }
+    .page-subtitle {
+        @apply text-sm mt-1;
+        color: var(--color-brown-light);
+    }
+
+    /* Stat card */
+    .stat-card {
+        @apply rounded-xl p-6 flex items-center gap-4;
+        background-color: white;
+        box-shadow: var(--shadow-card);
+        border: 1px solid var(--color-champagne);
+    }
+    .stat-icon {
+        @apply w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0;
+        background-color: var(--color-champagne);
+    }
+}
